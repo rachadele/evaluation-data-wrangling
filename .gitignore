@@ -4,5 +4,7 @@
 *h5seurat*
 pipeline_queries_eric
 pipeline_queries_hsap
+eric_queries
 reports
 .vscode
+slurm-*.out
