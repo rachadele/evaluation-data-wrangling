@@ -12,8 +12,7 @@ date: ""
 knitr::opts_chunk$set(echo = TRUE)
 projPath="/space/grp/rschwartz/rschwartz/single_cell_stuff"
 #setwd(projPath)
-source("/space/grp/rschwartz/rschwartz/single_cell_stuff/src/seurat_functions.r")
-source("/space/grp/rschwartz/rschwartz/goldowitz/single_cell/scripts/sc_functions.R") 
+source("/space/grp/rschwartz/rschwartz/nextflow_eval_pipeline/bin/seurat_functions.R")
 library(reticulate)
 use_condaenv("~/anaconda3/envs/r4.3/")
 load_required_packages()
@@ -24,6 +23,7 @@ set.seed(123)
 
 ```{r}
 ramos <- load_seurat(topdir="/space/scratch/ericchu/r_cache/041_CH4_FINAL/data/ramos/GSE217511_RAW",mode="files")
+saveRDS(ramos,"/space/grp/rschwartz/rschwartz/evaluation_data_wrangling/eric_queries/rds/ramos_raw.rds")
 ```
 
 ```{r}

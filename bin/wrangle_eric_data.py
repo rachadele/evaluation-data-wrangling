@@ -39,14 +39,14 @@ def get_dev_stage(age):
 
 #------------------read in data------------------
 queries = {}
-for root,dirs, files in os.walk("/space/grp/rschwartz/rschwartz/evaluation_data_wrangling/pipeline_queries_eric/h5ad"):
+for root,dirs, files in os.walk("/space/grp/rschwartz/rschwartz/evaluation_data_wrangling/eric_queries/h5ad"):
     for file in files:
         if file.endswith(".h5ad"):
             query_name = file.replace(".h5ad","")
             query=ad.read_h5ad(os.path.join(root,file))
             query
             queries[query_name] = query
-os.chdir("/space/grp/rschwartz/rschwartz/evaluation_data_wrangling/pipeline_queries_eric/h5ad")
+os.chdir("/space/grp/rschwartz/rschwartz/evaluation_data_wrangling/eric_queries/h5ad")
 
 
 #------------------nagy-------------------

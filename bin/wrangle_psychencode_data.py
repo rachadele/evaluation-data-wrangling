@@ -49,9 +49,17 @@ def main():
     filename = adata_path.split("/")[-1]
     print(filename)
 
-    adata.obs.rename(columns={"Age_death": "age", "Biological Sex": "sex", "Disorder":"disease"}, inplace=True)
+    adata.obs.rename(columns={"Age_death": "age", "Biological_Sex": "sex", "Biological Sex": "sex", "Disorder":"disease"}, inplace=True)
     adata.obs["region"] = "prefrontal cortex"
-    adata.obs["dev_stage"] = adata.obs["age"].astype(int).apply(get_dev_stage)
+    # replace weird characters in "age"
+    adata.obs["age"] = (
+        adata.obs["age"]
+        .astype(str)
+        .str.replace(r"[+-]", "", regex=True)
+        .astype(float)
+    )
+
+    adata.obs["dev_stage"] = adata.obs["age"].apply(get_dev_stage)
     
     adata.write_h5ad(os.path.join(outdir, filename))
     
