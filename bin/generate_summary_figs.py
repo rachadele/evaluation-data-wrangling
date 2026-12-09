@@ -34,7 +34,7 @@ def parse_arguments():
     parser = argparse.ArgumentParser(description="Plot cell type level statistics based on organism, census version, and label mapping file.")
     parser.add_argument('--organism', type=str, default='mus_musculus', help='Organism name (e.g., homo_sapiens)')
     parser.add_argument('--census_version', type=str, default='2024-07-01', help='Census version (e.g., 2024-07-01)')
-    parser.add_argument('--relabel_path', type=str, default="/space/grp/rschwartz/rschwartz/nextflow_eval_pipeline/meta/census_map_mouse.tsv")
+    parser.add_argument('--relabel_path', type=str, default="/space/grp/rschwartz/rschwartz/annotation-benchmark/meta/census_map_mouse.tsv")
     parser.add_argument('--ref_collections', type=str, nargs = '+', default = [
        "A taxonomy of transcriptomic cell types across the isocortex and hippocampal formation",
         "An integrated transcriptomic and epigenomic atlas of mouse primary motor cortex cell types",
@@ -44,7 +44,7 @@ def parse_arguments():
     parser.add_argument('--ref_keys', type=str, nargs="+", default=["subclass","class","family","global"])
     parser.add_argument('--source_data_dir', type=str, default="/space/grp/rschwartz/rschwartz/get_gemma_data.nf/forebrain_only/mus_musculus")
     parser.add_argument('--seed', type=int, default=42)
-    parser.add_argument('--relabel_dir', type=str, default="/space/grp/rschwartz/rschwartz/nextflow_eval_pipeline/meta/relabel_mus_musculus")
+    parser.add_argument('--relabel_dir', type=str, default="/space/grp/rschwartz/rschwartz/annotation-benchmark/meta/relabel_mus_musculus")
     if __name__ == "__main__":
         known_args, _ = parser.parse_known_args()
         return known_args
