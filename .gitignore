@@ -8,3 +8,6 @@ eric_queries
 reports
 .vscode
 slurm-*.out
+# sample, donor and cell metadata: never commit (2026-12-09)
+meta/eric_metadata/*.xlsx
+meta/GEO_meta/*.xlsx
